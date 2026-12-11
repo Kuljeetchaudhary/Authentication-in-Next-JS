@@ -27,7 +27,7 @@ function SignIn() {
       toast.success("USER LOGEDIN SUCEESSFULLY")
     } catch (error) {
       console.error("SIGNIN ERROR:", error);
-      toast.error("Something went wrong whule singing the user")
+      toast.error("Invalid Credentials")
     }
   };
 

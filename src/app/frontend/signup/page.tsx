@@ -21,11 +21,11 @@ function SignUp() {
           password: user.password
         });
 
-       toast.success("User signUp successfully")        
+       toast.success("User sign Up successfully")        
 
       } catch(error) {
         console.log(error);
-        toast.error("Something went wrong whike singingup the user")
+        toast.error("Something went wrong while sing up the user")
       }
     
     };

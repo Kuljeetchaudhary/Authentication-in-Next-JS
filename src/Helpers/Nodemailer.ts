@@ -1,11 +1,12 @@
 import nodemailer from "nodemailer";
 import userModel from "@/Models/userModel";
-import bcryptjs from "bcryptjs";
-
+import crypto from "crypto";
 export const sendMail = async ({ email, emailType, userId }: any) => {
   try {
-    const hashedToken = await bcryptjs.hash(userId.toString(), 10);
+  const token = crypto.randomBytes(32).toString("hex");
 
+    const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+    
     if (emailType === "VERIFY") {
       await userModel.findByIdAndUpdate(userId, {
         verifyToken: hashedToken,
@@ -33,8 +34,8 @@ export const sendMail = async ({ email, emailType, userId }: any) => {
         to: email,
         subject:
           emailType === "VERIFY" ? "verify your email" : "Reset your Password",
-        html: `<p>Click <a href = "${process.env.DOMAIN}/verifyemail?Token=${hashedToken}">here</a> to ${emailType === "VERIFY" ? "Verify your email" : "Reset your password"}
-         or copy paste the link  below in your browser; <br>${process.env.domain}/verifyemail?token=${hashedToken}
+        html: `<p>Click <a href = "${process.env.DOMAIN}/frontend/verifyemail?Token=${token}">here</a> to ${emailType === "VERIFY" ? "Verify your email" : "Reset your password"}
+         or copy paste the link  below in your browser; <br>${process.env.domain}/verifyemail?token=${token}
         </p>`,
       },
       (error, info) => {

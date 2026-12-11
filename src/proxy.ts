@@ -19,5 +19,5 @@ export async function proxy(request: NextRequest) {
     }
 }
 export const config = {
-  matcher: ["/profile", "/logout", "/profile/:path"],
+  matcher: ["/profile", "/logout", "/profile/:path","/verifygmail"],
 };
