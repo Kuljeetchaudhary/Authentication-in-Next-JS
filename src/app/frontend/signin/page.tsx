@@ -2,6 +2,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 function SignIn() {
   const router = useRouter()
@@ -23,8 +24,10 @@ function SignIn() {
         router.push("/profile")
       }
   
+      toast.success("USER LOGEDIN SUCEESSFULLY")
     } catch (error) {
       console.error("SIGNIN ERROR:", error);
+      toast.error("Something went wrong whule singing the user")
     }
   };
 

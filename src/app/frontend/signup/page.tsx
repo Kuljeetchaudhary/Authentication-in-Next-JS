@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import axios from "axios";
+import toast from "react-hot-toast";
 
 
 function SignUp() {
@@ -20,10 +21,11 @@ function SignUp() {
           password: user.password
         });
 
-        console.log(response.data);
+       toast.success("User signUp successfully")        
 
       } catch(error) {
         console.log(error);
+        toast.error("Something went wrong whike singingup the user")
       }
     
     };

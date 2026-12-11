@@ -25,9 +25,9 @@ export async function GET(request: NextRequest) {
       success: true,
       user,
     });
-  } catch (error) {
+  } catch (error:any) {
     return NextResponse.json(
-      { message: "Unauthorized request" },
+      { message: "Unauthorized request",error },
       { status: 401 },
     );
   }

@@ -3,6 +3,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 interface User {
   _id: string;
@@ -21,6 +22,7 @@ export default function UserDetails() {
     try {
       const response = await axios.get("/api/user/getme");
       setUser(response.data.user);
+      toast.success("welcone to own profile page")
     } catch (err) {
       console.log("GET ME ERROR:", err);
       setError("Unable to fetch user details");
@@ -121,12 +123,7 @@ export default function UserDetails() {
                 </h4>
               </div>
 
-              <div className="bg-[#0b1120] p-6 rounded-2xl border border-gray-800 md:col-span-2">
-                <p className="text-gray-400 text-sm mb-3">User ID</p>
-                <h4 className="text-sm md:text-base font-mono text-blue-300 break-all">
-                  {user._id}
-                </h4>
-              </div>
+            
             </div>
           </div>
         </div>

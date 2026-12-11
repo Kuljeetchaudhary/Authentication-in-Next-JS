@@ -5,7 +5,6 @@ import DBConnection from "@/Config/DBconfig";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
-
   try {
     await DBConnection();
 
@@ -19,8 +18,8 @@ export async function POST(request: NextRequest) {
       );
     }
     const user = await userModel.findOne({ email });
+
     
-    console.log(user)
     if (!user) {
       return NextResponse.json(
         { message: "Inavlid request user not found please register" },
@@ -29,7 +28,7 @@ export async function POST(request: NextRequest) {
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
-     console.log(isPasswordValid)
+   
     if (!isPasswordValid) {
       return NextResponse.json(
         {
@@ -37,17 +36,13 @@ export async function POST(request: NextRequest) {
         },
         { status: 401 },
       );
-      }
-      if (!process.env.JWT_SECRET_KEY) {
-        throw new Error("JWT_SECRET_KEY missing in .env");
-      }
-      console.log("LOGGED IN USER:", {
-        id: user._id.toString(),
-        username: user.username,
-        email: user.email,
-      });
+    }
+    if (!process.env.JWT_SECRET_KEY) {
+      throw new Error("JWT_SECRET_KEY missing in .env");
+    }
+   
 
-    const Token =  JWT.sign(
+    const Token = JWT.sign(
       {
         id: user._id,
         username: user.username,
@@ -80,12 +75,12 @@ export async function POST(request: NextRequest) {
     return response;
   } catch (error) {
     console.error("SIGNIN ERROR DETAILS:", error);
-      return NextResponse.json(
-        {
-          message: error instanceof Error ? error.message : "Unknown error",
-          success: false,
-        },
-        { status: 500 },
-      );
+    return NextResponse.json(
+      {
+        message: error instanceof Error ? error.message : "Unknown error",
+        success: false,
+      },
+      { status: 500 },
+    );
   }
 }

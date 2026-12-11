@@ -13,6 +13,8 @@ const Profilepage = () => {
       await axios.get("/api/user/logout");
       toast.success("User logout successfully");
       route.push("/frontend/signin");
+
+      toast.success("Welcome ")
     } catch (err) {
       console.log(err);
       toast.error("SOME ERROR OCCURED WHILE LOGOUT THE USER");

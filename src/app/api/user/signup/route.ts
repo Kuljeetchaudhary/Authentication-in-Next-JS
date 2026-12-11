@@ -1,7 +1,9 @@
+import mongoose from "mongoose"
 import userModel from "@/Models/userModel";
 import bcrypt from "bcrypt";
 import DBConnection from "@/Config/DBconfig";
 import { NextRequest, NextResponse } from "next/server";
+import { sendMail } from "@/Helpers/Nodemailer";
 
 export async function POST(request: NextRequest) {
   try {
@@ -12,7 +14,7 @@ export async function POST(request: NextRequest) {
     const signUpBody = await request.json();
 
     const { username, email, password } = signUpBody;
-    
+    console.log(signUpBody);
 
     if (!username || !email || !password) {
       return NextResponse.json(
@@ -22,7 +24,7 @@ export async function POST(request: NextRequest) {
     }
 
     //check if user already exists
-    const user = await userModel.findOne({email});
+    const user = await userModel.findOne({ email });
     if (user) {
       return NextResponse.json({
         message: "User Already exists with this Email",
@@ -34,13 +36,14 @@ export async function POST(request: NextRequest) {
     const Hashedpassword = await bcrypt.hash(password, salt);
 
     // create user
-    await userModel.create({
+    const new_user = await userModel.create({
       username,
       email,
       password: Hashedpassword,
     });
 
-  
+    //snd email
+    await sendMail({email,emailType:"VERIFY",userId:new_user._id})
 
     //send success responese
 
@@ -48,6 +51,7 @@ export async function POST(request: NextRequest) {
       { message: "User registered successfully " },
       { status: 201 },
     );
+
   } catch (err) {
     console.log("OOPS SOME ERROR OCCURED", err);
     return NextResponse.json(
